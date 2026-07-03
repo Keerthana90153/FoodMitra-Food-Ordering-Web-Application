@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>😋Register Page</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+</head>
+<style>
+body{
+    background-color:#FFE5E5;
+}
+
+.container{
+    background-color:rgb(193, 231, 56);
+}
+img{
+    margin:30px;;
+}
+</style>
+<body>
+     <a href="Login.html" style="font-size: 35px">
+        <img src="login.jpg" width="50px" height="50px"> </a>
+
+
+     <div
+      class="container border border-light rounded p-5 shadow-lg w-50 mt-0"
+      style="margin-top: 100px"
+    >
+      <p class="h4 text-center mt-2 fw-bold " style="color:#c1121f;">😋Register Form</p>
+      <form>
+        <div class="mb-3">
+          <label for="exampleInputName" class="form-label fw-bold "style="color:#c1121f;">Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="exampleInputName"
+            aria-describedby="NameHelp"
+          />
+        </div>
+    
+        <div class="mb-3">
+          <label for="exampleInputPhone" class="form-label fw-bold"style="color:#c1121f;">Phone Number</label>
+          <input
+            type="text"
+            class="form-control"
+            id="exampleInputPhone"
+            aria-describedby="PhoneHelp"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputPlace" class="form-label fw-bold " style="color:#c1121f;">Address</label>
+          <input
+            type="text"
+            class="form-control"
+            id="exampleInputPlace"
+            aria-describedby="PlaceHelp"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label fw-bold " style="color:#c1121f;"
+            >Email address</label
+          >
+          <input
+            type="email"
+            class="form-control"
+            id="exampleInputEmail1"
+            aria-describedby="emailHelp"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputPassword1" class="form-label fw-bold " style="color:#c1121f;">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            id="exampleInputPassword1"
+          />
+        </div>
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="exampleCheck1" />
+          <label class="form-check-label" style="color:#c1121f;" for="exampleCheck1"
+            >Check me out</label
+          >
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+        <span style="color:#c1121f;">If you have an account please
+          <a href="Login.html" class="text-dark">Login</a></span
+        >
+      </form>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous">
+    </script>
+
+    <script>
+        document.querySelector("form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("exampleInputName").value.trim();
+            const phone = document.getElementById("exampleInputPhone").value.trim();
+            const address = document.getElementById("exampleInputPlace").value.trim();
+            const email = document.getElementById("exampleInputEmail1").value.trim();
+            const password = document.getElementById("exampleInputPassword1").value;
+            const termsChecked = document.getElementById("exampleCheck1").checked;
+
+            if (!name || !phone || !address || !email || !password) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            if (!termsChecked) {
+                alert("Please accept the terms and conditions!");
+                return;
+            }
+
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            const existingUser = users.find(user => user.email === email);
+
+            if (existingUser) {
+                alert("Email already registered! Please login instead.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                phone: phone,
+                address: address,
+                email: email,
+                password: password, // In a real app, this should be hashed
+                registeredDate: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem("users", JSON.stringify(users));
+
+            // Auto login after registration
+            localStorage.setItem("currentUser", JSON.stringify(newUser));
+
+            alert("Registration successful! Welcome to FoodMitra!");
+            window.location.href = "foodmitra.html";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>😋Food Ordering Web App</title>
+  <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold fs-2" href="#" style="color:#c1121f;">😋FoodMitra</a>
+    <button 
+    class="navbar-toggler" 
+    type="button" 
+    data-bs-toggle="collapse" 
+    data-bs-target="#navbarNavDropdown" 
+    aria-controls="navbarNavDropdown" 
+    aria-expanded="false" 
+    aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active fw-bold" aria-current="page" href="#Home" style="color:#c1121f;">Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle fw-bold" 
+          href="#Menu" role="button" 
+          data-bs-toggle="dropdown" 
+          aria-expanded="false"
+          style="color:#c1121f;">
+            Menu
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#Pastas">pastas</a></li>
+            <li><a class="dropdown-item" href="#Sandwiches">Sandwiches & wrapes</a></li>
+            <li><a class="dropdown-item" href="#Chaats">Chaats</a></li>
+            <li><a class="dropdown-item" href="#Maggie">Maggie & Noodles</a></li>
+            <li><a class="dropdown-item" href="#Burgers">Burgers</a></li>
+            <li><a class="dropdown-item" href="#Beverages">Beverages</a></li>
+            <li><a class="dropdown-item" href="#Rolls">Rolls</a></li>
+            <li><a class="dropdown-item" href="#Desserts">Desserts</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-bold" href="#Orders" style="color:#c1121f;">Orders</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link fw-bold" href="#About" style="color:#c1121f;">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link fw-bold" href="#Contact" style="color:#c1121f;">Contact</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle fw-bold" 
+          href="#" role="button" 
+          data-bs-toggle="dropdown" 
+          aria-expanded="false"
+          style="color:#c1121f;">
+            Account
+          </a>
+          <ul class="dropdown-menu" id="accountMenu">
+            <!-- Menu items will be populated by JavaScript -->
+          </ul>
+        </li>
+      </ul>
+
+      <form class="d-flex" role="search" onsubmit="return false;">
+  <input id="searchInput" class="form-control me-2" type="search" placeholder="Search food..." aria-label="Search"/>
+  <button class="btn btn-outline-light fw-bold" onclick="searchFood()" style="color:#c1121f;">Search</button>
+</form>
+
+      <!-- Profile Section - shown when logged in (right side) -->
+      <div id="profileNav" class="d-flex align-items-center" style="display: none; margin-left: 20px;">
+        <a class="nav-link fw-bold d-flex align-items-center" href="profile.html" style="color:#c1121f; padding: 0.5rem 1rem;" title="Profile">
+          <i class="bi bi-person-circle fs-2"></i>
+        </a>
+      </div>
+        </a>
+      </div>
+
+  <a id="navCartLink" class="nav-link fw-bold d-flex align-items-center gap-2" href="#" data-bs-toggle="modal" data-bs-target="#orderModal" style="margin-left:30px; color:#c1121f; cursor:pointer;">
+    <i class="bi bi-cart-fill fs-1"></i>
+    <span id="cart-count"
+      style="background:white;color:#c1121f;
+      border-radius:50%; padding:3px 8px; font-size:12px;">
+      0
+    </span>
+  </a>
+</nav>
+</nav>
+
+<!-- Floating Checkout Button -->
+<button class="floating-checkout" id="floatingCheckout" data-bs-toggle="modal" data-bs-target="#orderModal">
+  🛒 <span id="floating-cart-count">0</span> items | Checkout
+</button>
+
+<!-- Hero Carousel -->
+<section id="Home" class="hero-section container">
+  <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+  <div class="carousel-inner rounded-4">
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+       <img src="slide2.png" alt="" width="150%" height="10px">
+      <div class="overlay">
+        <div>
+          <h1>Order your favourite food here</h1>
+          <p>Choose from a diverse menu featuring delicious dishes made with fresh ingredients and rich flavors delivered to your doorstep.</p>
+          <button class="btn btn-custom">
+            <a href="#Menus" style="text-decoration:none; color:white;">View Menu</a></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img src="Slide1.png" alt="" width="150%" height="10px">
+      <div class="overlay">
+        <div>
+          <h1>Hot & Fresh Burger</h1>
+          <p>Enjoy cheesy, spicy and mouth-watering Burger with premium toppings and unforgettable taste experience.</p>
+          <button class="btn btn-custom">
+            <a href="#Burgers" style="text-decoration:none; color:white;">Order Now</a></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</section>
+
+  <section id="Menus">
+   <p class="h3 text-center mt-3 text-bg-light fw-bold" style="color:#c1121f;">Menus</p>
+   <section id="Pastas">
+   <h4 class="fw-bold" style="margin-left:25px;color:#c1121f;">Pastas</h4>
+<div class="container mt-3">
+<div class="row row-cols-1 row-cols-md-5 g-4">
+  <div class="col">
+    <div class="card h-100">
+      <img src="p1.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Creamy White Sauce Pasta</h5>
+        <p class="card-text">Price:180</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>  
+  <div class="col">
+    <div class="card h-100">
+      <img src="p2.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Spicy Tomato Fusilli Pasta</h5>
+        <p class="card-text">Price:170</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+   
+  <div class="col">
+      <div class="card h-100">
+      <img src="p3.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Chicken Aifredo Penne</h5>
+        <p class="card-text">Price:220</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="p4.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Red Sauce Penne Pasta</h5>
+        <p class="card-text">Price:160</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="p6.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Masala Rotini Pasta</h5>
+        <p class="card-text">Price:150</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="Sandwiches">
+   <h4 class="fw-bold" style="margin-left:25px; margin-top: 30px; color:#c1121f;">Sandwiches</h4>
+<div class="container mt-3">
+<div class="row row-cols-1 row-cols-md-5 g-4">
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="s1.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Veggie Delight Sandwich</h5>
+        <p class="card-text">Price:120</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>  
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="s2.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Club Sandwich with Mayo Dip</h5>
+        <p class="card-text">Price:140</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="s3.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Classic Veg grilled Sandwich</h5>
+        <p class="card-text">Price:100</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="s4.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Triple Layer Club Sandwich</h5>
+        <p class="card-text">Price:160</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card h-100">
+      <img src="s5.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Chicken & Lettuce Sandwich</h5>
+        <p class="card-text">Price:180</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="Chaats">
+   <h4 class="fw-bold" style="margin-left:25px; margin-top: 30px; color:#c1121f;">Chaats</h4>
+<div class="container mt-3">
+<div class="row row-cols-1 row-cols-md-5 g-4">
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="ca1.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Masala Pani Puri</h5>
+        <p class="card-text">Price:60</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div> 
+
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="ca2.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Mini Veg Hot Dogs</h5>
+        <p class="card-text">Price:120</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="ca3.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Stuffed Bread Rolls</h5>
+        <p class="card-text">Price:100</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="ca4.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Chees Tart Bites</h5>
+        <p class="card-text">Price:130</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="Ca5.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Vada Pav</h5>
+        <p class="card-text">Price:40</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="Maggie">
+   <h4 class="fw-bold" style="margin-left:25px; margin-top: 30px; color:#c1121f;">Maggie and Noodles</h4>
+<div class="container mt-3">
+<div class="row row-cols-1 row-cols-md-5 g-4">
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="m1.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Veg Hakka Noodles</h5>
+        <p class="card-text">Price:140</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>  
+
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="m2.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Schezwan Noodles</h5>
+        <p class="card-text">Price:150</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="m3.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Chicken Gravy Noodles</h5>
+        <p class="card-text">Price:180</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="m4.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Mixed Veg Noodles</h5>
+        <p class="card-text">Price:130</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="m5.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Garlic Butter Noodles</h5>
+        <p class="card-text">Price:120</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="Burgers">
+   <h4 class="fw-bold" style="margin-left:25px; margin-top: 30px; color:#c1121f;">Burgers</h4>
+<div class="container mt-3">
+<div class="row row-cols-1 row-cols-md-5 g-4">
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="bu1.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Cheese Veg Burger</h5>
+        <p class="card-text">Price:90</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>  
+
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="bu2.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Classic Veg Burger</h5>
+        <p class="card-text">Price:60</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="bu3.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Double Patty Burger</h5>
+        <p class="card-text">Price:120</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="bu4.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Spicy Paneer Burger</h5>
+        <p class="card-text">Price:130</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card h-100">
+      <img src="bu5.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Chicken Supreme Burger</h5>
+        <p class="card-text">Price:140</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="Beverages">
+   <h4 class="fw-bold" style="margin-left:25px; margin-top: 30px; color:#c1121f;">Beverages</h4>
+<div class="container mt-3">
+<div class="row row-cols-1 row-cols-md-5 g-4">
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="b1.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Strawberry Lemonade</h5>
+        <p class="card-text">Price:120</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>  
+
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="b2.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Cappuccino</h5>
+        <p class="card-text">Price:150</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="b3.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Ice Coffee</h5>
+        <p class="card-text">Price:160</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="b4.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Blueberry Smoothie</h5>
+        <p class="card-text">Price:170</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="b5.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Mango Yogurt Parfait</h5>
+        <p class="card-text">Price:140</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="Rolls">
+   <h4 class="fw-bold" style="margin-left:25px; margin-top: 30px; color:#c1121f;">Rolls</h4>
+<div class="container mt-3">
+<div class="row row-cols-1 row-cols-md-5 g-4">
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="r1.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Veg Kathi Roll</h5>
+        <p class="card-text">Price:130</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>  
+
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="r2.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Spring Rolls</h5>
+        <p class="card-text">Price:140</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="r3.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title ">Garlic Chicken Roll</h5>
+        <p class="card-text">Price:180</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="r4.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title ">Creamy Veg Roll</h5>
+        <p class="card-text">Price:150</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="r5.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Paneer Roll</h5>
+        <p class="card-text">Price:170</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="Desserts">
+   <h4 class="fw-bold" style="margin-left:25px; margin-top: 30px;color:#c1121f;">Desserts</h4>
+<div class="container mt-3">
+<div class="row row-cols-1 row-cols-md-5 g-4">
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="d1.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Berry Delight Cake</h5>
+        <p class="card-text">Price:150</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>  
+  <div class="col">
+    <div class="card h-100 ">
+      <img src="d2.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Classic Vanila Slice </h5>
+        <p class="card-text">Price:160</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="d3.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Berry Swiss Roll</h5>
+        <p class="card-text">Price:170</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="col">
+    <div class="card h-100">
+      <img src="d4.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Strawberry Dizzle Cake</h5>
+        <p class="card-text">Price:180</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <img src="d5.png" class="card-img-top" height="150px" width="100px" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Premium Chocolate Cake</h5>
+        <p class="card-text">Price:190</p>
+        <button class="rounded p-2">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+
+
+<!-- Orders History Section -->
+<section id="Orders" class="py-5" style="background:rgb(193, 231, 56);">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4" style="color:#c1121f;">📋 Your Order History</h2>
+    
+    <div id="ordersContainer" class="row">
+      <!-- Orders will be displayed here -->
+      <div class="col-12 text-center">
+        <p class="text-muted fs-5">No orders yet. Start ordering delicious food now! 🍔</p>
+      </div>
+    </div>
+  </div>
+</section>
+   
+<section id="About" class="mt-5">
+  <div class="container text-center text-bg-light mt-5 rounded mb-4">
+    <div class="row">
+      <div class="col ms-2">
+         <h2 class="h3 fw-bold text-center mt-4" style="color:#c1121f">👤About Us</h2>
+        <p class="h6" style="text-align: justify; margin-top: 20px;">
+         Welcome to 🍔FoodMitra — where flavor meets convenience. At 🍔FoodMitra,
+          we believe food is more than just a meal — it’s comfort, happiness, 
+          and a way to bring people together. Our mission is to deliver delicious meals
+           from your favorite restaurants straight to your doorstep with speed, reliability, and care. 
+           Built with a passion for great food and smart technology, 🍔FoodMitra connects food lovers with a wide variety of cuisines,
+            making ordering simple, fast, and enjoyable. Whether you're craving spicy street food, homely comfort dishes,
+             or a late-night snack, we’re here to satisfy every craving.<br><br>
+
+<ins>What We Stand For</ins><br>
+
+✅ Fresh & Quality Food
+We partner with trusted restaurants to ensure every order is prepared fresh, hygienic, and full of flavor.<br>
+
+✅ Fast & Reliable Delivery
+We value your time and make sure your food reaches you quickly and safely.<br>
+
+✅ Customer Happiness First
+Your satisfaction is our priority — from easy ordering to smooth delivery and support.<br><br>
+
+<u>Our Vision</u><br>
+
+To become a trusted and leading food ordering platform that connects people with their favorite meals anytime, anywhere — quickly and effortlessly.<br><br>
+
+<u>Our Promise</u><br>
+✔ Fresh and hygienic meals<br>
+✔ Affordable pricing<br>
+✔ Easy and secure ordering<br>
+✔ Quick doorstep delivery<br>
+✔ Continuous improvement in service<br>
+
+Food isn’t just something you eat. It’s an experience. 🍔FoodMitra — Taste Happiness Anytime.
+        </p>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="h3 text-center mt-3 text-bg-light">---</p>
+
+
+
+<div class="container mt-5">
+ <iframe width="800" height="315"  src="https://www.youtube.com/embed/bhe9Sp-xzzo?si=8AyOK0EaPT26qaZr"
+  title="YouTube video player" frameborder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<iframe class="col mt-2" style="margin-left:60px; margin-bottom:40px;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62207.11288174328!2d77.53080432167971!3d12.975398100000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae167c7abd09c1%3A0xdae74b8db1cf11f5!2sHotel%20Empire%20International%20Lodge!5e0!3m2!1sen!2sin!4v1772440413579!5m2!1sen!2sin" width="350" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+ <p class="h3 text-center mt-3 text-bg-light">---</p>
+
+<section id="Contact" class="py-5" style="background:rgb(193, 231, 56);">
+  <div class="container ">
+
+    <h2 class="text-center fw-bold mb-3" style="color:#c1121f">📞Contact Us</h2>
+
+    <div class="row g-4">
+
+      <!-- Left Info Card -->
+      <div class="col-lg-5">
+        <div class="p-4 bg-white rounded-4 shadow" style="border-left:8px solid #c1121f;">
+          <h4 class="fw-bold mb-3" style="color:#c1121f;">Contact Information</h4>
+
+          <p><strong>📞 Phone</strong><br>
+            +91 98765 43210<br>
+            +91 91234 56789
+          </p>
+
+          <p><strong>📧 Email</strong><br>
+            support@foodmitra.com<br>
+            care@foodmitra.com
+          </p>
+
+          <p><strong>📍 Address</strong><br>
+            FoodMitra Pvt. Ltd.,<br>
+            MG Road, Bengaluru – 560001
+          </p>
+
+          <p><strong>⏰ Hours</strong><br>
+            Mon–Sat: 9 AM – 9 PM<br>
+            Sunday: Closed
+          </p>
+        </div>
+      </div>
+
+      <!--Contact Form -->
+      <div class="col-lg-7">
+        <div class="p-4 bg-white rounded-4 shadow mb-2 mt-3">
+          <h4 class="fw-bold mb-3" style="color:#c1121f;">Send a Message</h4>
+
+          <form>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <b><label class="form-label">Your Name</label></b>
+                <input type="text" class="form-control rounded-pill" placeholder="Enter your name">
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <b><label class="form-label">Your Email</label></b>
+                <input type="email" class="form-control rounded-pill" placeholder="Enter your email">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <b><label class="form-label">Your Message</label></b>
+              <textarea class="form-control rounded-4" rows="4" placeholder="Write your message..."></textarea>
+            </div>
+
+            <button class="btn w-100 rounded-pill py-2" 
+              style="background:#c1121f; color:white; font-weight:600;">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-light text-dark py-2">
+  <div class="container text-center">
+
+    <h4 class="fw-bold"style="color:#c1121f">😋FoodMitra</h4>
+    <h3 class="mb-1 mt-1" style="font-size: 14px;">
+      Your Trusted Partner in Every Meal — Delivering Freshness, One Bite at a Time.
+    </h3>
+
+    <div class="col p-3">
+      <h6><a href="#Home" class="text-dark mx-1" style="text-decoration:none ;">| 🏠Home</a> 
+      <a href="#About" class="text-dark mx-1" style="text-decoration:none ;">| 👤About</a> 
+      <a href="#Menus" class="text-dark mx-1" style="text-decoration:none ;">| 🥗Menus</a> 
+      <a href="#Orders" class="text-dark mx-1" style="text-decoration:none ;">| 🍯Orders</a>
+      <a href="#Contact" class="text-dark mx-1" style="text-decoration:none ;">| 📞Contact |</a></h6>
+
+         <a href="https://www.facebook.com/" class="ms-3"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+</svg></a>
+
+<a href="https://web.whatsapp.com/" class="ms-4 text-success "><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+  <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+</svg></a>
+<a href="https://www.instagram.com/" class="ms-4 text-danger "><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+</svg></a>
+<a href="https://x.com/" class="ms-4 text-dark" ><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
+  <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/>
+</svg></a>
+    
+    <h2 style="font-size: 13px;" class="mb-0 mt-3">
+      @ 2026 🍔FoodMitra. All Rights Reserved.
+    </h2>
+ </div>
+  </div>
+</footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Order Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content rounded-4">
+
+      <div class="modal-header bg-light">
+        <h5 class="modal-title fw-bold text-danger">🧾 Order Summary</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Cart Items Section -->
+        <h6 class="fw-bold mb-3" style="color:#c1121f;">📦 Your Items:</h6>
+        <ul id="order-list" class="list-group mb-4"></ul>
+        
+        <!-- Total Section -->
+        <div class="border-top pt-3 mb-4">
+          <h5 class="text-end fw-bold">
+            Total: ₹ <span id="total-price">0</span>
+          </h5>
+        </div>
+
+        <!-- Delivery Details Section -->
+        <h6 class="fw-bold mb-3" style="color:#c1121f;">📍 Delivery Details:</h6>
+        <form id="deliveryForm">
+          <div class="mb-3">
+            <label class="form-label fw-bold">Full Name</label>
+            <input type="text" class="form-control rounded-3" id="customerName" placeholder="Enter your name" required>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label fw-bold">Phone Number</label>
+            <input type="tel" class="form-control rounded-3" id="customerPhone" placeholder="Enter your phone" required>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label fw-bold">Delivery Address</label>
+            <textarea class="form-control rounded-3" id="customerAddress" rows="3" placeholder="Enter your full address" required></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">City</label>
+              <input type="text" class="form-control rounded-3" id="customerCity" placeholder="City" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Pincode</label>
+              <input type="text" class="form-control rounded-3" id="customerPincode" placeholder="Pincode" required>
+            </div>
+          </div>
+        </form>
+
+        <!-- Payment Method Section -->
+        <h6 class="fw-bold mb-3" style="color:#c1121f;">💳 Payment Method:</h6>
+        <div class="mb-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-check payment-option" data-method="cod">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="cod" checked>
+                <label class="form-check-label fw-bold" for="cod">
+                  💵 Cash on Delivery
+                </label>
+                <small class="text-muted d-block">Pay when your order arrives</small>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-check payment-option" data-method="card">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="card" value="card">
+                <label class="form-check-label fw-bold" for="card">
+                  💳 Credit/Debit Card
+                </label>
+                <small class="text-muted d-block">Secure online payment</small>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-check payment-option" data-method="upi">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="upi" value="upi">
+                <label class="form-check-label fw-bold" for="upi">
+                  📱 UPI
+                </label>
+                <small class="text-muted d-block">Pay using UPI apps</small>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-check payment-option" data-method="wallet">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="wallet" value="wallet">
+                <label class="form-check-label fw-bold" for="wallet">
+                  👛 Digital Wallet
+                </label>
+                <small class="text-muted d-block">Paytm, Google Pay, etc.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Details (Hidden by default) -->
+        <div id="cardDetails" class="mb-4" style="display: none;">
+          <h6 class="fw-bold mb-3" style="color:#c1121f;">💳 Card Details:</h6>
+          <div class="row g-3">
+            <div class="col-md-12">
+              <label class="form-label fw-bold">Card Number</label>
+              <input type="text" class="form-control rounded-3" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Expiry Date</label>
+              <input type="text" class="form-control rounded-3" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">CVV</label>
+              <input type="text" class="form-control rounded-3" id="cardCVV" placeholder="123" maxlength="4">
+            </div>
+            <div class="col-md-12">
+              <label class="form-label fw-bold">Cardholder Name</label>
+              <input type="text" class="form-control rounded-3" id="cardName" placeholder="John Doe">
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI Details (Hidden by default) -->
+        <div id="upiDetails" class="mb-4" style="display: none;">
+          <h6 class="fw-bold mb-3" style="color:#c1121f;">📱 UPI Details:</h6>
+          <div class="mb-3">
+            <label class="form-label fw-bold">UPI ID</label>
+            <input type="text" class="form-control rounded-3" id="upiId" placeholder="yourname@upi">
+            <small class="text-muted">Enter your UPI ID (e.g., yourname@paytm)</small>
+          </div>
+        </div>
+
+        <!-- Wallet Details (Hidden by default) -->
+        <div id="walletDetails" class="mb-4" style="display: none;">
+          <h6 class="fw-bold mb-3" style="color:#c1121f;">👛 Wallet Details:</h6>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Select Wallet</label>
+            <select class="form-control rounded-3" id="walletType">
+              <option value="">Choose wallet</option>
+              <option value="paytm">Paytm</option>
+              <option value="gpay">Google Pay</option>
+              <option value="phonepe">PhonePe</option>
+              <option value="amazonpay">Amazon Pay</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Mobile Number</label>
+            <input type="tel" class="form-control rounded-3" id="walletNumber" placeholder="Enter registered mobile number">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">
+          Cancel
+        </button>
+        <button class="btn btn-success btn-lg" id="confirmOrder">
+          ✅ Confirm & Place Order
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="script.js"></script> 
+</body>
+</html>
